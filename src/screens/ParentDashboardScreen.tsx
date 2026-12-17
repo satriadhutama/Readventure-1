@@ -167,6 +167,15 @@ export function ParentDashboardScreen({
       </header>
 
       <div className="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+        <section className="rounded-3xl border border-indigo-200 bg-white p-5 shadow-sm">
+          <p className="text-sm font-bold text-indigo-700">PANDUAN ORANG TUA</p><h2 className="mt-1 text-xl font-extrabold text-slate-900">Dampingi perjalanan membaca anak</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Gunakan dashboard untuk melihat progres buku dan kosakata, mencoba pengaturan fokus, meninjau permintaan, serta mengirim kartu semangat.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl bg-sky-50 p-3"><strong>📚 Progres membaca</strong><p className="mt-1 text-sm">Buku utama: {currentProgress}% · {learnedVocab.length} kosakata tersimpan.</p></div>
+            <div className="rounded-2xl bg-amber-50 p-3"><strong>🔒 Fokus &amp; izin</strong><p className="mt-1 text-sm">Fokus {focusLockEnabled ? 'aktif' : 'nonaktif'} ({focusDurationMinutes} menit). Permintaan menunggu: {pendingOnly.length}.</p></div>
+            <div className="rounded-2xl bg-violet-50 p-3"><strong>💌 Kartu semangat</strong><p className="mt-1 text-sm">Tulis pesan di bawah, lalu kembali ke perangkat anak untuk melihatnya.</p></div>
+          </div><p className="mt-3 text-sm text-slate-600">Ini prototipe: sebagian statistik adalah contoh, pembayaran simulasi, dan data hanya tersinkron antar-tab pada browser yang sama. PIN bukan perlindungan akun sungguhan.</p>
+        </section>
         {/* Top Mode Action Pills + Child Switcher */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           <div className="lg:col-span-5 grid grid-cols-2 gap-2.5">

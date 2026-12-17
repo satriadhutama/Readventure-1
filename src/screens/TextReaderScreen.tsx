@@ -1,3 +1,4 @@
+import { originalStory } from '../data/originalStories';
 import { useState } from 'react';
 import {
   ArrowLeft,
@@ -93,7 +94,7 @@ export function TextReaderScreen({
   const chapters =
     book.chapters && book.chapters.length > 0
       ? book.chapters
-      : [buildFallbackChapter(book)];
+      : [originalStory(book) ?? buildFallbackChapter(book)];
 
   const defaultIndex =
     book.id === 'misteri-hutan-rimba' && chapters.length > 1 ? 1 : 0;

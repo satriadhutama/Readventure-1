@@ -1,3 +1,4 @@
+import { WelcomeGuide } from './components/WelcomeGuide';
 import { useEffect, useState } from 'react';
 import { BookDetailSheet } from './components/BookDetailSheet';
 import { BottomNav } from './components/BottomNav';
@@ -93,6 +94,7 @@ export default function App() {
   if (localDeviceMode === 'parent') {
     return (
       <div className="min-h-screen bg-[#E8EEF7]">
+        <WelcomeGuide />
         <DeviceSwitcherBar
           deviceMode={localDeviceMode}
           pendingCount={pendingCount}
@@ -160,7 +162,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#E8EEF7]">
-      <DeviceSwitcherBar
+      <WelcomeGuide />
+        <DeviceSwitcherBar
         deviceMode={localDeviceMode}
         pendingCount={pendingCount}
         onChangeDevice={setLocalDeviceMode}

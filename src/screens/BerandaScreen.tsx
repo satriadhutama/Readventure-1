@@ -98,14 +98,14 @@ export function BerandaScreen({
     for (let i = 0; i < count; i++) {
       const roll = Math.random();
       let poolItem = GACHA_POOL[0];
-      if (roll < 0.05) {
+      if (roll < 0.015) {
         poolItem = GACHA_POOL[5]; // Mitos
-      } else if (roll < 0.15) {
+      } else if (roll < 0.065) {
         poolItem = GACHA_POOL[4]; // Legendaris
-      } else if (roll < 0.45) {
-        poolItem = GACHA_POOL[i % 2 === 0 ? 2 : 3]; // Langka
+      } else if (roll < 0.30) {
+        poolItem = GACHA_POOL[Math.random() < 0.5 ? 2 : 3]; // Langka
       } else {
-        poolItem = GACHA_POOL[i % 2]; // Biasa
+        poolItem = GACHA_POOL[Math.random() < 0.5 ? 0 : 1]; // Biasa
       }
       const found =
         STUDIO_ITEMS.find((s) => s.id === poolItem.id) ?? STUDIO_ITEMS[0];
@@ -120,6 +120,13 @@ export function BerandaScreen({
 
   return (
     <div className="px-4 pt-3.5 pb-6 space-y-5">
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-violet-700 via-indigo-600 to-sky-500 p-5 text-white shadow-xl">
+  <div aria-hidden="true" className="absolute -right-3 -top-4 text-7xl opacity-30">✨</div>
+  <p className="text-sm font-bold text-amber-200">DUNIA CERITA MENANTIMU 🌟</p>
+  <h1 className="mt-2 max-w-[240px] text-2xl font-extrabold leading-tight">Halo, {profile.name}! Mau bertualang ke mana hari ini?</h1>
+  <p className="mt-2 text-sm text-white/90">Baca cerita, jawab tantangan, dan temukan hadiah seru!</p>
+  <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => onStartBook(mainBook)} className="rounded-full bg-amber-300 px-5 py-3 text-sm font-extrabold text-indigo-950 shadow">📖 Mulai membaca</button><button type="button" onClick={() => onNavigate('jelajah')} className="rounded-full bg-white/20 px-4 py-3 text-sm font-bold text-white">🧭 Cari cerita</button></div>
+</section>
       {/* Encouragement Card from Parent Device */}
       {unreadCard && (
         <div className="rounded-[20px] bg-gradient-to-r from-[#FFF1E6] to-[#FFE4CC] border border-[#FDBA74] p-3.5 shadow-sm flex items-start justify-between gap-2.5">
@@ -534,12 +541,12 @@ export function BerandaScreen({
 
           <div className="mt-3 rounded-[14px] bg-black/25 px-3 py-2 grid grid-cols-3 text-center text-[11px]">
             <div>
-              <div className="text-slate-300">Mitos/Legenda:</div>
-              <div className="font-bold text-white mt-0.5">5%</div>
+              <div className="text-slate-300">Mitos + Legenda:</div>
+              <div className="font-bold text-white mt-0.5">6,5%</div>
             </div>
             <div className="border-x border-white/10">
               <div className="text-slate-300">Langka:</div>
-              <div className="font-bold text-white mt-0.5">25%</div>
+              <div className="font-bold text-white mt-0.5">23,5%</div>
             </div>
             <div>
               <div className="text-slate-300">Biasa:</div>

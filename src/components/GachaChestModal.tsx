@@ -56,7 +56,7 @@ export function GachaChestModal({
         </div>
 
         <p className="text-[12px] text-blue-100 mb-4">
-          Hadiah langsung tersimpan di Studio Karakter Arka.
+          Hadiah langsung tersimpan di Studio Karakter. Hadiah yang sama dapat muncul kembali.
         </p>
 
         <div

@@ -85,6 +85,8 @@ export function ProfilScreen({
     (i) => i.id === equippedStudio.kostum
   );
 
+  const wornHat = STUDIO_ITEMS.find((i) => i.id === equippedStudio.topi);
+  const wornEffect = STUDIO_ITEMS.find((i) => i.id === equippedStudio.efek);
   const hasPendingPlus = pendingRequests.some(
     (r) => r.type === 'plus_subscription' && r.status === 'pending'
   );
@@ -151,6 +153,8 @@ export function ProfilScreen({
               alt={profile.fullName}
               className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md bg-[#E2E8F0]"
             />
+            {wornHat && <span title={wornHat.name} aria-label={wornHat.name} className="absolute -top-5 left-1/2 -translate-x-1/2 text-3xl drop-shadow-md">{wornHat.id === 'mahkota-surgawi' ? '👑' : wornHat.id === 'kacamata-detektif' ? '🕶️' : '🎩'}</span>}
+            {wornEffect && <span title={wornEffect.name} aria-label={wornEffect.name} className="absolute -right-5 top-5 text-3xl drop-shadow-md">{wornEffect.id === 'sayap-nusantara' ? '🪽' : '✨'}</span>}
             {isPlusActive && (
               <span className="absolute -bottom-1 right-0 rounded-full bg-[#EA580C] text-white px-2 py-0.5 text-[9.5px] font-extrabold border-2 border-white shadow">
                 VIP
@@ -242,6 +246,7 @@ export function ProfilScreen({
           </span>
         </div>
 
+        <div className="mt-4 rounded-2xl bg-gradient-to-r from-violet-100 to-sky-100 p-3 text-sm text-slate-700"><strong>Gaya yang sedang dipakai</strong><div className="mt-1">👕 {equippedCostume?.name ?? 'Belum ada kostum'} · 🎩 {wornHat?.name ?? 'Tanpa aksesori'} · ✨ {wornEffect?.name ?? 'Tanpa efek'}</div><p className="mt-1 text-xs">Tampilan item bersifat visual pada prototipe; bonus item belum memengaruhi perhitungan XP atau koin.</p></div>
         {/* Subtabs */}
         <div className="grid grid-cols-3 border-b border-[#E2E8F0] mt-3.5 text-[12px]">
           <button
