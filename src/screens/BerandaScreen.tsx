@@ -120,13 +120,40 @@ export function BerandaScreen({
 
   return (
     <div className="px-4 pt-3.5 pb-6 space-y-5">
-      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-violet-700 via-indigo-600 to-sky-500 p-5 text-white shadow-xl">
-  <div aria-hidden="true" className="absolute -right-3 -top-4 text-7xl opacity-30">✨</div>
-  <p className="text-sm font-bold text-amber-200">DUNIA CERITA MENANTIMU 🌟</p>
-  <h1 className="mt-2 max-w-[240px] text-2xl font-extrabold leading-tight">Halo, {profile.name}! Mau bertualang ke mana hari ini?</h1>
-  <p className="mt-2 text-sm text-white/90">Baca cerita, jawab tantangan, dan temukan hadiah seru!</p>
-  <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => onStartBook(mainBook)} className="rounded-full bg-amber-300 px-5 py-3 text-sm font-extrabold text-indigo-950 shadow">📖 Mulai membaca</button><button type="button" onClick={() => onNavigate('jelajah')} className="rounded-full bg-white/20 px-4 py-3 text-sm font-bold text-white">🧭 Cari cerita</button></div>
-</section>
+      {/* Pulau Cerita: beranda visual untuk petualang cilik */}
+      <section className="relative overflow-hidden rounded-[30px] bg-[#152a65] text-white shadow-[0_14px_34px_rgba(47,33,115,0.3)]">
+        <div className="absolute inset-0">
+          <img src="./assets/images/banner-rimba-nusantara.jpg" alt="" className="h-full w-full object-cover opacity-65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#191345]/50 via-[#132553]/75 to-[#171047]" />
+        </div>
+        <div className="relative px-5 pb-5 pt-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-extrabold text-white backdrop-blur-sm">✨ DUNIA READVENTURE</span>
+            <span className="rounded-full bg-yellow-300 px-3 py-1.5 text-xs font-extrabold text-indigo-950">⭐ Level {level}</span>
+          </div>
+          <div className="pt-5">
+            <p className="text-sm font-extrabold text-amber-200">Hai, {profile.name}! 👋</p>
+            <h1 className="mt-1 max-w-[290px] text-[30px] font-black leading-[1.1] tracking-tight">Setiap buku, <span className="text-[#FFD86D]">petualangan baru!</span></h1>
+            <p className="mt-2 max-w-[270px] text-sm font-medium leading-relaxed text-white/90">Siapkan imajinasimu. Cerita seru dan harta kejutan menunggumu!</p>
+          </div>
+          <div className="relative mt-5 flex min-h-[170px] items-center gap-4 overflow-hidden rounded-[24px] border border-white/25 bg-white/15 p-3 backdrop-blur-sm">
+            <div aria-hidden="true" className="absolute -right-4 -top-7 h-28 w-28 rounded-full bg-fuchsia-400/30 blur-2xl" />
+            <img src={mainBook.cover} alt="" className="relative h-[145px] w-[103px] shrink-0 -rotate-3 rounded-xl border-[3px] border-white shadow-[0_8px_16px_rgba(0,0,0,.3)] object-cover" />
+            <div className="relative min-w-0 flex-1">
+              <span className="inline-block rounded-full bg-amber-300 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-indigo-950">📖 Cerita pilihan</span>
+              <h2 className="mt-2 text-lg font-extrabold leading-tight">{mainBook.title}</h2>
+              <p className="mt-1 text-xs font-semibold text-white/85">Petualangan misteri di tengah rimba!</p>
+              <button type="button" onClick={() => onStartBook(mainBook)} className="mt-3 min-h-[44px] rounded-full bg-[#FFE16D] px-4 text-sm font-black text-[#21144D] shadow-md transition-transform hover:scale-105 active:scale-95">Mulai baca 📖</button>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-bold text-white/90"><span>📚 Baca cerita</span><span>·</span><span>🌟 Kumpulkan XP</span><span>·</span><span>🎁 Buka hadiah</span></div>
+        </div>
+      </section>
+      <section aria-label="Pilih petualangan" className="grid grid-cols-3 gap-2.5">
+        <button type="button" onClick={() => onNavigate('jelajah')} className="min-h-[102px] rounded-[22px] bg-[#FFD866] p-2 text-center text-[#613D06] shadow-sm transition-transform hover:-translate-y-1"><span className="block text-3xl" aria-hidden="true">🧭</span><span className="mt-1 block text-xs font-black">Jelajah<br />Cerita</span></button>
+        <button type="button" onClick={() => onNavigate('pustaka')} className="min-h-[102px] rounded-[22px] bg-[#FFB6CE] p-2 text-center text-[#792B53] shadow-sm transition-transform hover:-translate-y-1"><span className="block text-3xl" aria-hidden="true">📚</span><span className="mt-1 block text-xs font-black">Pustaka<br />Aku</span></button>
+        <button type="button" onClick={() => onNavigate('profil')} className="min-h-[102px] rounded-[22px] bg-[#A9EBCC] p-2 text-center text-[#14583D] shadow-sm transition-transform hover:-translate-y-1"><span className="block text-3xl" aria-hidden="true">🧑‍🎨</span><span className="mt-1 block text-xs font-black">Studio<br />Karakter</span></button>
+      </section>
       {/* Encouragement Card from Parent Device */}
       {unreadCard && (
         <div className="rounded-[20px] bg-gradient-to-r from-[#FFF1E6] to-[#FFE4CC] border border-[#FDBA74] p-3.5 shadow-sm flex items-start justify-between gap-2.5">
@@ -183,9 +210,9 @@ export function BerandaScreen({
                 {profile.rankSubtitle}
               </span>
             </div>
-            <h1 className="text-[22px] font-extrabold text-[#0F172A] mt-0.5">
-              Halo, {profile.name}! 🚀
-            </h1>
+            <h2 className="text-[20px] font-extrabold text-[#0F172A] mt-0.5">
+              Petualanganmu hari ini 🚀
+            </h2>
           </div>
 
           <button
